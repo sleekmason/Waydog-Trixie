@@ -35,6 +35,7 @@ sed -i '/welcome-backend.sh/d' "$HOME/.config/labwc/autostart"
 if command -v yad >/dev/null; then
   if [ "$MODE" = "installed" ]; then
     yad --title "Welcome to Waydog!" \
+      --name=wd-yad-welcome \
       --window-icon=/usr/share/icons/ld-icons/paw-color.png \
       --width=428 --height=350 --center \
       --escape-ok --undecorated --skip-taskbar \
@@ -45,6 +46,7 @@ if command -v yad >/dev/null; then
       --fontname="JetBrains Mono Regular 10"
   else
     yad --title "Welcome to Waydog!" \
+      --name=wd-yad-welcome \
       --window-icon=/usr/share/icons/ld-icons/paw-color.png \
       --width=428 --height=352 --center \
       --escape-ok --undecorated --skip-taskbar \

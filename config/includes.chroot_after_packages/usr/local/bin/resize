@@ -21,6 +21,7 @@ set -x
 resize="$(yad --title "Resize" --width="$WIDTH" --height="$HEIGHT" --center --list \
 --text "\n Copy And Scale Image  \n Based On Final Width. \n" --text-align=center \
 --window-icon=applications-system \
+--name=wd-yad-resize \
 --radiolist  --column "Select" --column "New Size" --separator=" " \
   FALSE "200" \
   FALSE "300" \

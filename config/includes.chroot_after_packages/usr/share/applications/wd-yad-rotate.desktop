@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-rotate
+Exec=rotate
+Icon=applications-system
+NoDisplay=true

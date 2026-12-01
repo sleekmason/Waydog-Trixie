@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-conky
+Exec=sh -c "~/.config/conky/scripts/conky-chooser"
+Icon=/usr/share/icons/hicolor/48x48/apps/conky-logomark-violet.png
+NoDisplay=true

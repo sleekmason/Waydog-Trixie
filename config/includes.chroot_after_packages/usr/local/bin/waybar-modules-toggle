@@ -76,6 +76,7 @@ case "$1" in
 SELF="$(realpath "$BASH_SOURCE")"
         while true; do
             yad --title "Modules" \
+                --name=wd-yad-waybar-modules \
                 --width=240 --height=385 --borders=10 --center \
                 --columns=2 \
                 --buttons-layout=spread --form \

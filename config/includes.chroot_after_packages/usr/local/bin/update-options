@@ -4,6 +4,7 @@ yad --title "Options" --escape-ok \
 --button=gtk-cancel:0 --form --center --width=240 --height=300 --borders=10 \
 --text="\nUpgrade Options\n" --text-align=center \
 --window-icon=applications-utilities \
+--name=wd-yad-upgrade \
     --form \
     --field="   Check For Upgrades!system-software-update":FBTN "tint2-apt-update-check" \
     --field="       Synaptic Package!synaptic":FBTN "gksudo synaptic" \

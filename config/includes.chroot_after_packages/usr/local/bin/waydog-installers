@@ -47,6 +47,7 @@ for item in "${installers[@]}"; do
 done
 
 yad --title="Waydog Installers" \
+    --name=wd-yad-installer \
     --escape-ok \
     --form \
     --width=524 --height=382 --center \

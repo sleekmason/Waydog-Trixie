@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-waybar-modules
+Exec=waybar-modules-toggle
+Icon=preferences-desktop-personal
+NoDisplay=true

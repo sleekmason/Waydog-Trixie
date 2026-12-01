@@ -37,6 +37,7 @@ done
 if [ -z "$WAYLAND_DISPLAY" ]; then
     yad --error --width=400 \
         --title="No wayland session found." \
+        --name="wd-yad-color-picker" \
         --text="This color picker must be run under a valid wayland session."
     exit 1
 fi
@@ -76,6 +77,7 @@ fi
 
     yad_output=$(yad --color --gtk-palette --palette=/usr/share/X11/rgb.txt \
         --title="Color Copied To Clipboard" \
+        --name=wd-yad-color-picker \
         --init-color="$color" \
         --button=" Repick!emblem-synchronizing":10 \
         --button=" OK!emblem-default":0

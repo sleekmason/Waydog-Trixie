@@ -130,6 +130,7 @@ custom(){
     while true; do
         yad_output=$(yad --color --gtk-palette --palette=/usr/share/X11/rgb.txt \
             --title="Select Your Terminal Background Color" \
+            --name=wd-yad-gtk-themesync \
             --init-color="$init_color" \
             --button=" PICK!color-select-symbolic":10 \
             --button=" Cancel!gtk-delete":1 \
@@ -194,6 +195,7 @@ export -f double_hex
 export -f custom
 
 yad --title "Theme Sync" --escape-ok --borders=14 \
+--name=wd-yad-gtk-themesync \
 --width=242 --height=508 --buttons-layout=edge \
 --text="Terminal BG Color" --text-align=center \
 --button=" Cancel!gtk-delete":1 \

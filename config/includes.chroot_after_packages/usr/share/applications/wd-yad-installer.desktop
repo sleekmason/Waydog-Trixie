@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-installer
+Exec=waydog-installers
+Icon=system-software-install
+NoDisplay=true

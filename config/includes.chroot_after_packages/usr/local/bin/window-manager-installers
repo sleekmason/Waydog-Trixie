@@ -1,6 +1,7 @@
 #!/bin/bash
 
 yad --title "WM Installers" --escape-ok \
+--name=wd-yad-wm-installers \
 --form --center --width=240 --height=338 --borders=6 \
 --button=" Exit!gtk-delete":1 \
 --text="Window Manager Installers\n" --text-align=center \

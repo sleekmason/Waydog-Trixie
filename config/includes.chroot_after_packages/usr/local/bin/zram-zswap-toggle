@@ -19,6 +19,7 @@ RESULT=$(
 yad \
     --title="Zram/Zswap Options" \
     --window-icon=drive-harddisk \
+    --name=wd-yad-zram \
     --width=600 --height=200 --borders=12 --center \
     --image=preferences-desktop \
     --text="                            <b>Zram And Zswap Options</b>  (survives reboot)" \
@@ -269,6 +270,7 @@ case "$RET" in
     ;;
 3)
     if yad --title="Flush Swap Cache" --width=400 --center --borders=10 \
+    --name=wd-yad-zram \
     --text="This will force all swapped pages back into RAM.\n\n<b>Continue?</b>" \
     --button="gtk-cancel:1" --button="gtk-yes:0"; then
         CMDS="set -e; swapoff -a; swapon -a"
@@ -287,6 +289,7 @@ case "$RET" in
     OPTIONS_FILE="$HOME/.local/share/zram-zswap/z-options.txt"
     if [ -f "$OPTIONS_FILE" ]; then
         yad --title="$OPTIONS_FILE" --width=620 --height=550 --center --borders=12 \
+            --name=wd-yad-zram \
             --text-info --filename="$OPTIONS_FILE" --fontname="JetBrains Mono Regular 10" \
             --button="gtk-close:0"
     else

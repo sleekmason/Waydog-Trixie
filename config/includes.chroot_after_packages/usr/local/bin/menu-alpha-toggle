@@ -27,6 +27,7 @@ pct=$(( (16#$cur_hex * 100 + 127) / 255 ))
 
 dialog=$(yad --form --center --width=320 --height=146 --borders=8 \
     --title="Menu Transparency" \
+    --name=wd-yad-menu-alpha-toggle \
     --window-icon=preferences-desktop-theme \
     --field=" Menu Transparency On/Off:CHK" "$state" \
     --field=" Opacity (%)                     :NUM" "$pct!$min_pct..100!1" \

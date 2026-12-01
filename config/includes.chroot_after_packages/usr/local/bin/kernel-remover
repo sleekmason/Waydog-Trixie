@@ -115,6 +115,7 @@ if [ -z "$KernelList" ]; then
     else
         yad --center --borders=10 --width=400 --title="$TITLE" \
             --window-icon="$COOLICON" \
+            --name=wd-yad-kernel-remover \
             --text="<span foreground='white'>${MSG}</span>" \
             --button=gtk-ok:0 --gtk-theme="Adwaita:light"
     fi
@@ -175,6 +176,7 @@ else
 
     CHOICE=$(yad --list --checklist \
         --title="$TITLE" \
+        --name=wd-yad-kernel-remover \
         --window-icon="$COOLICON" \
         --width=460 --height=222 \
         --center --borders=10 \
@@ -211,6 +213,7 @@ else
     yad --question \
         --title="$TITLE" \
         --window-icon="$COOLICON" \
+        --name=wd-yad-kernel-remover \
         --width=460 --center --borders=10 \
         --text="<span foreground='white'>The following kernel(s) have been selected for removal:\n<b>${BULLETS}</b>\n\nWould you like to continue?</span>" \
         --button=gtk-yes:0 --button=gtk-no:1
@@ -230,6 +233,7 @@ if [ "$frontend" = "yad" ]; then
     yad --info \
         --title="$TITLE" \
         --window-icon="$COOLICON" \
+        --name=wd-yad-kernel-remover \
         --width=460 --center --borders=10 \
         --text="<span foreground='white'>Removed kernel(s):<b> ${CHOICE}</b></span>" \
 else

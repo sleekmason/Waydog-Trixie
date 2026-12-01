@@ -2,7 +2,7 @@
 
 yad --title "Extra Icons" --escape-ok \
 --center --width=240 --height=196 --borders=12 --buttons-layout=edge \
---window-icon=applications-graphics \
+--name=wd-yad-icon-installers \
     --form \
     --field="Buuf":FBTN "x-terminal-emulator -T 'Buuf Icons Installer' -e bash -c "buuf-icon-installer"" \
     --field="Circle":FBTN "x-terminal-emulator -T 'Circle Icons Installer' -e bash -c "circle-icon-installer"" \

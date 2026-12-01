@@ -102,6 +102,7 @@ if [[ "$1" == "--post" ]]; then
 
                 yad --progress --pulsate --no-buttons --skip-taskbar --borders=10 \
                     --title="GRUB BG Changer" \
+                    --name="wd-yad-waypaper-grub" \
                     --image="preferences-desktop-wallpaper" \
                     --text=" Please allow GRUB to update before rebooting.\n (approx. 10-15 seconds)" \
                     --no-focus &

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-wm-installers
+Exec=window-manager-installers
+Icon=system-software-update
+NoDisplay=true

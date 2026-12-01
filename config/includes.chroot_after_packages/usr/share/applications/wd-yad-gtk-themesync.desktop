@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-gtk-themesync
+Exec=gtk-themesync
+Icon=applications-graphics
+NoDisplay=true

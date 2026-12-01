@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-gamma
+Exec=wlr-gamma-gui
+Icon=preferences-desktop-display
+NoDisplay=true

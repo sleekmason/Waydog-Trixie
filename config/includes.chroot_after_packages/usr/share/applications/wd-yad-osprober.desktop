@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-osprober
+Exec=osprober-toggle
+Icon=applications-engineering
+NoDisplay=true

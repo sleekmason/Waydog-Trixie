@@ -110,7 +110,7 @@ _dialog-style(){
 yad --title "Logout Style" --escape-ok --borders=12 \
 --form --geometry=252x400-78-92 --buttons-layout=edge \
 --text="Choose layout style\n" --text-align=center \
---window-icon="/usr/share/icons/ld-icons/pixmaps/exit4.png" \
+--window-icon="/usr/share/icons/ld-icons/pixmaps/exit4.png" --name="wd-yad-logout-theme-chooser" \
     --form --columns=1 \
     --field=" Horizontal With Icons":FBTN "bash -c _horzicons" \
     --field=" horizontal No Icons":FBTN "bash -c _horznoicons" \
@@ -302,11 +302,12 @@ export -f _check-exist
 export -f _reset
 
 yad --title "Logout Options" --escape-ok --borders=12 \
+--name="wd-yad-logout-theme-chooser" \
 --form --geometry=252x280-342-92 --buttons-layout=edge \
 --text="Choose icons and style\n" --text-align=center \
 --button=" Style!applications-other:bash -c _dialog-style" \
 --button="OK!gtk-ok:0" \
---window-icon="/usr/share/icons/ld-icons/pixmaps/exit4.png" \
+--window-icon="/usr/share/icons/ld-icons/pixmaps/exit4.png" --name="wd-yad-logout-theme-chooser" \
     --form --columns=2 \
     --field=" Original":FBTN "bash -c _original" \
     --field=" Buuf":FBTN "bash -c _buuf" \

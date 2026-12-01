@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-menu-alpha-toggle
+Exec=menu-alpha-toggle
+Icon=computer
+NoDisplay=true

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-color-picker
+Exec=waypicker
+Icon=applications-graphics
+NoDisplay=true

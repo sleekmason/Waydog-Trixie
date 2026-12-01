@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-kernel-remover
+Exec=kernel-remover
+Icon=applications-engineering
+NoDisplay=true

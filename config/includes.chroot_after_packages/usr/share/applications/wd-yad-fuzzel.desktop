@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-fuzzel
+Exec=toggle-fuzzel-background.sh
+Icon=preferences-desktop-theme
+NoDisplay=true

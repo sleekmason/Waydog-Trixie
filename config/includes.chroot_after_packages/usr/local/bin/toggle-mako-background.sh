@@ -3,6 +3,7 @@
 # current terminal background. - Made by sleekmason 02 Aug 2026
 
 yad --title "Mako BG Color" --escape-ok --borders=12 \
+--name=wd-yad-mako \
 --width=280 --height=50 \
 --text="Sync BG to terminal color" --text-align=center \
 --button="gtk-cancel:0" \

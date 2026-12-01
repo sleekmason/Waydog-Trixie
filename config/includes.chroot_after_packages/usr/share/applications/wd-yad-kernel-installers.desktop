@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-kernel-installers
+Exec=kernel-installers
+Icon=applications-engineering
+NoDisplay=true

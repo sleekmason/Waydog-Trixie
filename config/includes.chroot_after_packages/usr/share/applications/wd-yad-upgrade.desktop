@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-upgrade
+Exec=update-options
+Icon=system-software-update
+NoDisplay=true

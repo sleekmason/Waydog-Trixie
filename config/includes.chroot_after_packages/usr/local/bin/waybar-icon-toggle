@@ -753,6 +753,7 @@ sway_dialog_mode() {
         exit 0
     fi
     yad --title "Waybar Options" --escape-ok \
+        --name=wd-yad-waybar \
         --button=" Reset All!edit-clear":"bash '$SELF' sway_reset" \
         --button=" Close!gtk-ok:0" \
         --form --center --width=260 --height=280 --borders=10 \
@@ -770,6 +771,7 @@ dialog_mode() {
         exit 0
     fi
     yad --title "Waybar Options" \
+        --name=wd-yad-waybar \
         --button=" Reset All!edit-clear":"bash '$SELF' reset" \
         --button=" Close!gtk-ok:0" \
         --form --center --width=266 --height=436 --borders=10 \

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-zram
+Exec=zram-zswap-toggle
+Icon=drive-harddisk
+NoDisplay=true

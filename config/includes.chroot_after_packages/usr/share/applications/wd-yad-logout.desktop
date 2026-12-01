@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-logout
+Exec=ld-logout
+Icon=/usr/share/icons/ld-icons/pixmaps/exit4.png
+NoDisplay=true

@@ -36,7 +36,7 @@ fi
 # Main styles
 yad --title "Logout" --center --fixed --width=500 --height=50 --borders=5 \
     --buttons-layout=center \
-    --window-icon="/usr/share/icons/ld-icons/pixmaps/exit4.png" \
+    --window-icon="/usr/share/icons/ld-icons/pixmaps/exit4.png" --name="wd-yad-logout" \
     --button=" Lockscreen!/usr/share/icons/ld-icons/pixmaps/$var1/logout_password.$var2":"slock" \
     --button=" Logout!/usr/share/icons/ld-icons/pixmaps/$var1/logout_exit.$var2":"$var3" \
     --button=" Suspend!/usr/share/icons/ld-icons/pixmaps/$var1/logout_suspend.$var2":"systemctl --no-ask-password --ignore-inhibitors suspend" \

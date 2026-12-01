@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-sddm
+Exec=sddm-bg
+Icon=display
+NoDisplay=true
