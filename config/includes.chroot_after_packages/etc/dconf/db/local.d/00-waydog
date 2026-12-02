@@ -5,3 +5,4 @@ color-scheme='prefer-dark'
 
 [org/xfce/mousepad/preferences/view]
 color-scheme='lilidog-dragon'
+show-line-numbers=true
