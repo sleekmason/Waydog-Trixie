@@ -2,3 +2,6 @@
 gtk-theme='Dragon'
 icon-theme='Obsidian'
 color-scheme='prefer-dark'
+
+[org/xfce/mousepad/preferences/view]
+color-scheme='lilidog-dragon'

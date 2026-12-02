@@ -1,0 +1,6 @@
+menubar {
+    background-color: #5C2626;
+}
+menubar > menuitem > label {
+    color: #EBEBEB;
+}
