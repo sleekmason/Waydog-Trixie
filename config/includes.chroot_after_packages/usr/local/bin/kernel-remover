@@ -5,13 +5,18 @@
 # Check for root privileges
 #---------------------------------------------------------------------
 if [ "$(id -u)" -ne 0 ]; then
-    if command -v pkexec >/dev/null 2>&1 && { [ -n "$DISPLAY" ] || [ -n "$WAYLAND_DISPLAY" ]; }; then
-        exec pkexec env \
-            DISPLAY="$DISPLAY" \
-            XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" \
-            WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
-            XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
-            "$(readlink -f "$0")" "$@"
+    if [ -n "$DISPLAY" ] || [ -n "$WAYLAND_DISPLAY" ]; then
+        SELF=$(readlink -f "$0")
+        if command -v gksudo >/dev/null 2>&1; then
+            exec gksudo "$SELF" "$@"
+        elif command -v pkexec >/dev/null 2>&1; then
+            exec pkexec env \
+                DISPLAY="$DISPLAY" \
+                XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" \
+                WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
+                XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
+                "$SELF" "$@"
+        fi
     fi
     printf "ERROR: This script must be run as root.\n" >&2
     exit 1
