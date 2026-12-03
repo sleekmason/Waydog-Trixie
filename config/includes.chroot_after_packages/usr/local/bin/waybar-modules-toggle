@@ -25,12 +25,6 @@ toggle_module() {
     local mod="$1"
     local label="${2:-$mod}"
 
-if [[ "$mod" == "power-profiles-daemon" ]] &&
-   [[ "$(systemctl is-enabled power-profiles-daemon 2>/dev/null)" == "masked" ]]; then
-    notify-send -u low "Enable Power Profiles from the menu"
-    return
-fi
-
     [[ -f "$STYLE" ]] || {
         notify-send -i preferences-desktop-warning "Waybar Modules" "CSS file not found: $STYLE"
         return
