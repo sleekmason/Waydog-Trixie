@@ -69,11 +69,7 @@ fi
 #---------------------------------------------------------------------
 # Wayland / sudo handling — force text mode if YAD cannot run properly
 #---------------------------------------------------------------------
-if [ "$frontend" = "yad" ] && [ -n "$WAYLAND_DISPLAY" ] && [ -z "$DISPLAY" ]; then
-    frontend="text"
-fi
-
-if [ "$frontend" = "yad" ] && [ -z "$DISPLAY" ]; then
+if [ "$frontend" = "yad" ] && [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ]; then
     frontend="text"
 fi
 #---------------------------------------------------------------------
@@ -92,11 +88,10 @@ remove_one_kernel() {
     Kernel=$1
     if [ "$Kernel" != "$CURRENTKERNEL" ]; then
         echo "Removing kernel: $Kernel"
-        apt-get remove --purge --yes $(dpkg -l | grep "$Kernel" | awk '{print $2}') 2>/dev/null
-        dpkg -l "linux-headers-${Kernel}-common" >/dev/null 2>&1 && \
-            apt-get remove --purge --yes "linux-headers-${Kernel}-common"
-        dpkg -l "linux-support-${Kernel}" >/dev/null 2>&1 && \
-            apt-get remove --purge --yes "linux-support-${Kernel}"
+        pkgs=$(dpkg-query -W -f='${Package}\n' "*-${Kernel}" "*-${Kernel}-unsigned" "*-${Kernel}-dbg" 2>/dev/null)
+        [ -n "$pkgs" ] && apt-get remove --purge --yes $pkgs
+        orphans=$(apt-get -s autoremove 2>/dev/null | awk '/^Remv /{print $2}' | grep -E '^linux-(headers|kbuild|support)-')
+        [ -n "$orphans" ] && apt-get purge --yes $orphans
         [ ! -e "/boot/vmlinuz-${Kernel}" ] && rm -rf /lib/modules/"${Kernel}"
     fi
 }
@@ -125,7 +120,7 @@ if [ -z "$KernelList" ]; then
             --window-icon="$COOLICON" \
             --name=wd-yad-kernel-remover \
             --text="<span foreground='white'>${MSG}</span>" \
-            --button=gtk-ok:0 --gtk-theme="Adwaita:light"
+            --button=gtk-ok:0
     fi
     exit 0
 fi
@@ -231,6 +226,17 @@ fi
 #---------------------------------------------------------------------
 # Proceed with confirmed removal
 #---------------------------------------------------------------------
+if [ "$frontend" = "yad" ]; then
+    yad --progress --pulsate --no-buttons \
+        --title="$TITLE" \
+        --window-icon="$COOLICON" \
+        --name=wd-yad-kernel-remover \
+        --width=460 --center --borders=10 \
+        --text="<span foreground='white'>Removing kernel(s):<b> ${CHOICE}</b>\n\nPlease wait...</span>" \
+        </dev/null 2>/dev/null &
+    YAD_PID=$!
+fi
+
 for i in ${CHOICE}; do
     echo
     echo "Confirmed removal for $i"
@@ -238,20 +244,22 @@ for i in ${CHOICE}; do
 done
 
 if [ "$frontend" = "yad" ]; then
+    kill "$YAD_PID" 2>/dev/null
+    wait "$YAD_PID" 2>/dev/null
     yad --info \
         --title="$TITLE" \
         --window-icon="$COOLICON" \
         --name=wd-yad-kernel-remover \
         --width=460 --center --borders=10 \
-        --text="<span foreground='white'>Removed kernel(s):<b> ${CHOICE}</b></span>" \
+        --text="<span foreground='white'>Removed kernel(s):<b> ${CHOICE}</b></span>"
 else
     echo "Removed kernel(s): ${CHOICE}"
+    echo
+    echo -e "\033[0;33m  Kernel removal completed...\033[0m"
+    echo
+    echo -e "\033[0;32m  Press any key to quit...\033[0m"
+    echo
+    read -srn1
 fi
-echo
-echo -e "\033[0;33m  Kernel removal completed...\033[0m"
-echo
-echo -e "\033[0;32m  Press any key to quit...\033[0m"
-echo
-read -srn1
 
 exit 0

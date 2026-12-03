@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Kernel Remover
-Exec=x-terminal-emulator -T 'Kernel Remover' -e bash -c "sudo kernel-remover; echo $'Press any key to close'; read -srn1"
+Exec=sh -c kernel-remover
 StartupNotify=false
 Terminal=false
 Icon=applications-engineering
