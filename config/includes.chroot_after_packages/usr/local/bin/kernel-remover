@@ -37,7 +37,6 @@ CURRENT=" Cannot remove the active kernel  -  '${CURRENTKERNEL}'"
 
 force=0
 frontend="yad"
-xtra=0
 
 #---------------------------------------------------------------------
 usage() {
@@ -49,12 +48,11 @@ usage() {
 }
 #---------------------------------------------------------------------
 
-while getopts fhxG: name; do
+while getopts fhG: name; do
     case $name in
         f) force=1 ;;
         G) frontend="$OPTARG" ;;
         h) usage ;;
-        x) xtra=1 ;;
         *) usage ;;
     esac
 done
@@ -104,16 +102,6 @@ remove_one_kernel() {
 #---------------------------------------------------------------------
 # Main
 #---------------------------------------------------------------------
-if [ "$xtra" -eq 1 ]; then
-    KernelList="$@"
-    for i in ${KernelList}; do
-        echo "Removing kernel $i"
-        remove_one_kernel "$i"
-    done
-    echo "Removed: ${KernelList}"
-    exit 0
-fi
-
 get_KernelList
 
 if [ -z "$KernelList" ]; then
