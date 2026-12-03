@@ -159,11 +159,6 @@
           <execute>osprober-toggle</execute>
         </action>
       </item>
-      <item label="Power Profiles On/Off" icon="preferences-desktop">
-        <action name="Execute">
-          <command>gksudo power-profile-toggle</command>
-        </action>
-      </item>
       <item label="Random BG Daemon" icon="preferences-desktop-wallpaper">
         <action name="Execute">
           <execute>toggle-random</execute>
