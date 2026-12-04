@@ -18,7 +18,7 @@ installers=(
   "Live Build|Live Build Apps Installer|live-build-apps-installer"
   "Ly Login|Ly Display Manager Installer|ly-installer"
   "Nano Editor|Nano Editor Installer|nano-installer"
-  "Printer Setup|Printing Installer|printer-installer"
+  " Printer Setup |Printing Installer|printer-installer"
   "Qemu|Qemu Installer|qemu-installer"
   "Radiotray-NG|Radiotray-NG Installer|radiotray-ng-installer"
   "Sddm Login|SDDM Display Manager Installer|sddm-installer"
@@ -26,7 +26,7 @@ installers=(
   "Virtualbox|Virtualbox Installer|virtualbox-installer-oracle"
   "VSCodium|VSCodium Installer|vscodium-installer"
   "Wine|Wine Installer|wine-installer"
-  "WM Installers|Window Manager Installers|window-manager-installers|direct"
+  "WM Installers |Window Manager Installers|window-manager-installers|direct"
 )
 
 fields=()
@@ -50,7 +50,7 @@ yad --title="Waydog Installers" \
     --name=wd-yad-installer \
     --escape-ok \
     --form \
-    --width=524 --height=382 --center \
+    --width=500 --height=392 --center \
     --borders=8 \
     --columns=3 \
     --buttons-layout=edge \
