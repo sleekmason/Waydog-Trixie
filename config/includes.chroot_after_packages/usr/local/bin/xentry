@@ -47,7 +47,7 @@ while getopts 'iq' OPTION; do
 
       ?)
 	echo "Usage: $(basename ${PROGNAME}) [-i = interactive] [-q = suppressed ouput]"
-	return 1
+	exit 1
       ;;
   esac
 done
@@ -82,7 +82,7 @@ _update() {
       _msg="Update current packages before proceeding"
       do_it() { 
 		[ "$_quiet" != "yes" ] &&
-		apt-get update && apt-get -y upgrade
+		apt-get update && apt-get -y upgrade --with-new-pkgs
 }
 	see_it
 	no_see
