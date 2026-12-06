@@ -5,7 +5,7 @@
 # for ssh logins, install and configure the libpam-umask package.
 #umask 022
 
-export QT_QPA_PLATFORM=xcb
+export QT_QPA_PLATFORM="wayland;xcb"
 export QT_QPA_PLATFORMTHEME=qt6ct
 export MOZ_ENABLE_WAYLAND=1
 export CLUTTER_BACKEND=wayland
