@@ -1,8 +1,19 @@
 [org/gnome/desktop/interface]
+cursor-theme='Adwaita'
+font-name='Sans 11'
 gtk-theme='Dragon'
 icon-theme='Obsidian'
 color-scheme='prefer-dark'
 
+[org/gnome/desktop/wm/preferences]
+button-layout=':minimize,maximize,close'
+
 [org/xfce/mousepad/preferences/view]
+font-name='JetBrains Mono 10'
+use-default-monospace-font=false
 color-scheme='lilidog-dragon'
 show-line-numbers=true
+
+[org/xfce/mousepad/state/window]
+height=uint32 480
+width=uint32 640

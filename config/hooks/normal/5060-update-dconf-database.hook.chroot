@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+if command -v dconf >/dev/null 2>&1; then
+    dconf update
+fi

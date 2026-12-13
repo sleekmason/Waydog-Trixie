@@ -29,8 +29,9 @@ dbus-bin
 dbus-broker
 dbus-daemon
 dbus-user-session
-dconf-gsettings-backend
+dconf-cli
 dconf-editor
+dconf-gsettings-backend
 desktop-base
 dialog
 dnsmasq-base
