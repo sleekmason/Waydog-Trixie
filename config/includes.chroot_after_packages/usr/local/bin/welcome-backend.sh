@@ -41,6 +41,7 @@ if command -v yad >/dev/null; then
       --escape-ok --undecorated --skip-taskbar \
       --button=" Begin"!/usr/share/icons/gnome/22x22/places/debian-swirl.png!:"x-terminal-emulator -T 'Customization' -e 'sudo xentry -i'" \
       --button=" Exit!application-exit:0" \
+      --show-uri --uri-color='#5fafd7' \
       --text-info --justify=left --wrap \
       < /usr/share/lilidog/welcome.txt \
       --fontname="JetBrains Mono Regular 10"
@@ -51,6 +52,7 @@ if command -v yad >/dev/null; then
       --width=428 --height=352 --center \
       --escape-ok --undecorated --skip-taskbar \
       --button="gtk-ok:0" \
+      --show-uri --uri-color='#5fafd7' \
       --text-info --justify=left --wrap \
       < /usr/share/lilidog/welcome2.txt \
       --fontname="JetBrains Mono Regular 10"
