@@ -304,7 +304,12 @@
         <action name="Execute">
           <execute>gksudo synaptic</execute>
         </action>
-      </item>          
+      </item>
+      <item label="Timeshift" icon="timeshift">
+        <action name="Execute">
+          <execute>gksudo timeshift-gtk</execute>
+        </action>
+      </item>              
       <item label="Transmission" icon="transmission">
         <action name="Execute">
           <execute>transmission-gtk</execute>
