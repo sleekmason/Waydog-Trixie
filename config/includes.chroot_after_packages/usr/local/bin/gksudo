@@ -11,9 +11,12 @@ pkexec env \
     GIO_USE_VFS=local \
     GIO_USE_VOLUME_MONITOR=unix \
     ${T:+GTK_THEME="$T"} \
+    QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-qt6ct}" \
+    ${QT_QPA_PLATFORM:+QT_QPA_PLATFORM="$QT_QPA_PLATFORM"} \
     sh -c '
         S=/root/.cache/dbus-root-bus; A="unix:path=$S"
         dbus-send --bus="$A" --dest=org.freedesktop.DBus / org.freedesktop.DBus.Peer.Ping >/dev/null 2>&1 ||
             { mkdir -p /root/.cache; rm -f "$S"; env -u XDG_RUNTIME_DIR dbus-daemon --session --fork --address="$A"; }
+        case "$(ldd "$(command -v "$1")" 2>/dev/null)" in *libQt5Core*) export QT_QPA_PLATFORMTHEME=qt5ct ;; esac
         DBUS_SESSION_BUS_ADDRESS="$A" exec "$@"
     ' sh "$@"
