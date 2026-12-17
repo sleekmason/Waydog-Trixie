@@ -95,6 +95,7 @@ librsvg2-common
 libxml2-utils
 locales
 lsb-release
+luckybackup
 manpages
 man-db
 mate-polkit
