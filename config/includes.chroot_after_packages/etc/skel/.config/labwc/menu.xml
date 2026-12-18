@@ -295,6 +295,11 @@
           <execute>logout-theme-chooser</execute>
         </action>
       </item>
+      <item label="Luckybackup" icon="luckybackup">
+        <action name="Execute">
+          <execute>luckybackup</execute>
+        </action>
+      </item>      
       <item label="SDDM Login BG" icon="waypaper">
         <action name="Execute">
           <execute>waypaper-sddm</execute>
