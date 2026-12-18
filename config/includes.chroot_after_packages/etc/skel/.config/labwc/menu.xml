@@ -55,7 +55,7 @@
     <!--
     <menu id="client-list-combined-menu" label="Running..." />
     -->
-    <menu id="DynamicMenu" label="All Programs " icon="applications-other" execute="$HOME/.config/labwc/scripts/update-menu.sh"/>
+    <menu id="DynamicMenu" label="All Programs" icon="applications-other" execute="$HOME/.config/labwc/scripts/update-menu.sh"/>
     <separator/>
     <item label="Reconfigure" icon="emblem-synchronizing">
       <action name="Execute">
@@ -84,10 +84,9 @@
         <execute>x-www-browser</execute>
       </action>
     </item>
-    <!-- This requires the presence of the 'openbox-menu' package to work -->
     <separator/>
     <menu icon="applications-accessories" id="root-menu-594711" label="Quick Grab">
-      <menu execute="pipe-recent-files" icon="folder" id="ID41" label="Recent Files "/>
+      <menu execute="pipe-recent-files" icon="folder" id="ID41" label="Recent Files"/>
       <menu icon="folder" id="root-menu-594711-105346" label="Root Files">
         <item label="/etc" icon="folder">
           <action name="Execute">
@@ -135,6 +134,11 @@
           <execute>mousepad</execute>
         </action>
       </item>
+      <item label="VLC Media Player" icon="vlc">
+        <action name="Execute">
+          <execute>vlc</execute>
+        </action>
+      </item>
     </menu>
     <!--<separator/> -->
     <!-- <menu id="/Debian"/> -->
@@ -144,7 +148,7 @@
           <execute>wlr-gamma-gui</execute>
         </action>
       </item>
-      <item label="Hotcorners  On/Off" icon="preferences-desktop-accessibility">
+      <item label="Hotcorners On/Off" icon="preferences-desktop-accessibility">
         <action name="Execute">
           <execute>hotcorners-toggle</execute>
         </action>
@@ -158,7 +162,7 @@
         <action name="Execute">
           <execute>menu-alpha-toggle</execute>
         </action>
-      </item>      
+      </item>
       <item label="OSProber On/Off" icon="applications-system">
         <action name="Execute">
           <execute>osprober-toggle</execute>
@@ -187,27 +191,27 @@
     </menu>
     <menu icon="preferences-system" id="root-menu-4985" label="Utilities">
       <menu icon="video-display" id="root-menu-8675309" label="Screenshot Options">
-	    <item label="Select All" icon="video-display">
+        <item label="Select All" icon="video-display">
           <action name="Execute">
             <execute>sh -c 'command -v wd-screenshot >/dev/null &amp;&amp; exec wd-screenshot full || exec grimshot save screen --notify'</execute>
           </action>
-        </item>     
+        </item>
         <item label="Select All - Wait 10s" icon="video-display">
           <action name="Execute">
-            <execute>sh -c 'command -v wd-screenshot >/dev/null &amp;&amp; exec wd-screenshot full 10 || exec grimshot save screen --wait 10 --notify' </execute>
+            <execute>sh -c 'command -v wd-screenshot >/dev/null &amp;&amp; exec wd-screenshot full 10 || exec grimshot save screen --wait 10 --notify'</execute>
           </action>
         </item>
         <item label="Select Area" icon="video-display">
           <action name="Execute">
             <execute>sh -c 'command -v wd-screenshot >/dev/null &amp;&amp; exec wd-screenshot area || exec grimshot save area --notify'</execute>
           </action>
-        </item>         
+        </item>
         <item label="Select Area - Wait 10s" icon="video-display">
           <action name="Execute">
             <execute>sh -c 'command -v wd-screenshot >/dev/null &amp;&amp; exec wd-screenshot area 10 || exec grimshot save area --wait 10 --notify'</execute>
           </action>
         </item>
-      </menu>		
+      </menu>
       <menu icon="applications-other" id="root-menu-88811" label="System Info">
         <item label="Btop" icon="btop">
           <action name="Execute">
@@ -277,9 +281,9 @@
       </item>
       <item label="Kernel Remover" icon="applications-engineering">
         <action name="Execute">
-          <execute>sh -c kernel-remover</execute>
+          <execute>kernel-remover</execute>
         </action>
-      </item>     
+      </item>
       <item label="Labwc Keybinds" icon="accessories-character-map">
         <action name="Execute">
           <execute>labwc-keys.sh</execute>
@@ -289,7 +293,7 @@
         <action name="Execute">
           <execute>labwc-tweaks-gtk</execute>
         </action>
-      </item>      
+      </item>
       <item label="Logout Options" icon="/usr/share/icons/ld-icons/pixmaps/exit4.png">
         <action name="Execute">
           <execute>logout-theme-chooser</execute>
@@ -299,7 +303,7 @@
         <action name="Execute">
           <execute>luckybackup</execute>
         </action>
-      </item>      
+      </item>
       <item label="SDDM Login BG" icon="waypaper">
         <action name="Execute">
           <execute>waypaper-sddm</execute>
@@ -314,7 +318,7 @@
         <action name="Execute">
           <execute>gksudo timeshift-gtk</execute>
         </action>
-      </item>              
+      </item>
       <item label="Transmission" icon="transmission">
         <action name="Execute">
           <execute>transmission-gtk</execute>
@@ -347,7 +351,7 @@
       </item>
     </menu>
     <separator/>
-    <menu id="DynamicMenu2" label="All Programs " icon="applications-other" execute="$HOME/.config/labwc/scripts/update-menu.sh"/>
+    <menu id="DynamicMenu2" label="All Programs" icon="applications-other" execute="$HOME/.config/labwc/scripts/update-menu.sh"/>
     <separator/>
     <item label="Reconfigure" icon="emblem-synchronizing">
       <action name="Execute">
