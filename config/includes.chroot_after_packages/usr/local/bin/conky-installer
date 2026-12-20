@@ -56,7 +56,7 @@ if [ -e "$HOME/.config/conky" ]; then
 fi
 sleep .50
 conkyrestart >/dev/null 2>&1
-
+labwc --reconfigure 2>/dev/null || true
 echo ""
 echo "   [0;32m-----------------------------------------------------------------------[0m"
 echo ""
@@ -72,6 +72,5 @@ echo ""
  echo ""
  echo "   [0;31m-----------------------------------------------------[0m"
 echo ""
-labwc --reconfigure 2>/dev/null || true
 echo $'\n\nPress any key to quit ...'; read -srn1
 fi
