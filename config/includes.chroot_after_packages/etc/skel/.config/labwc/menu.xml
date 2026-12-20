@@ -143,6 +143,11 @@
     <!--<separator/> -->
     <!-- <menu id="/Debian"/> -->
     <menu icon="preferences-desktop" id="toggles-314" label="Toggles">
+      <item label="Docking On/Off" icon="org.docking.Docking">
+        <action name="Execute">
+          <execute>docking-toggle</execute>
+        </action>
+      </item>
       <item label="Gamma Control" icon="preferences-desktop-display">
         <action name="Execute">
           <execute>wlr-gamma-gui</execute>
@@ -344,7 +349,7 @@
           <execute>bash -c "waybar-icon-toggle dialog"</execute>
         </action>
       </item>
-      <item label="Waydog Installers" icon="system-software-update">
+      <item label="Waydog Installers" icon="system-installer">
         <action name="Execute">
           <execute>waydog-installers</execute>
         </action>

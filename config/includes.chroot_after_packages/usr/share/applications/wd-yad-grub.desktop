@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=wd-yad-grub
-Exec=grub-bg
-Icon=display
-NoDisplay=true

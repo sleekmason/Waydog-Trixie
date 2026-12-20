@@ -360,6 +360,12 @@
         <command>fuzzel --config ~/.config/fuzzel/labwc/fuzzel.ini</command>
       </action>
     </keybind>
+    <!-- Docking -->
+    <keybind key="W-S-d">
+      <action name="Execute">
+        <command>docking-toggle</command>
+      </action>
+    </keybind>
     <!-- Waybar -->
     <keybind key="W-w">
       <action name="Execute">

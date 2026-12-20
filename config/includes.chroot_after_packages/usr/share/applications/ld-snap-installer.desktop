@@ -4,5 +4,5 @@ Name=Snap Store Installer
 Exec=x-terminal-emulator -T 'Snap Store Installer' -e bash -c "snap-installer"
 StartupNotify=false
 Terminal=false
-Icon=system-software-install
+Icon=system-installer
 Categories=ld-misc-tools;

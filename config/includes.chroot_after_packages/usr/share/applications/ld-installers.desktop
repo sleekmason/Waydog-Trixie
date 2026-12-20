@@ -4,5 +4,5 @@ Name=Waydog Installers
 Exec=waydog-installers
 StartupNotify=false
 Terminal=false
-Icon=system-software-install
+Icon=system-installer
 Categories=ld-misc-tools;

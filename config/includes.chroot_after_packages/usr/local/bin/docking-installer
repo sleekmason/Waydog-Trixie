@@ -1,0 +1,47 @@
+#!/bin/bash
+echo ""
+read -r -p " [0;32m Docking Installer[0m
+
+  A lightweight, feature-rich dock for Linux written in Python with
+  GTK 3 and Cairo Inspired by Plank and Cairo-Dock.
+ 
+  Features parabolic zoom, window previews, autohide, drag-and-drop
+  and an extensible system with 68 built-in applets for launchers,
+  productivity, system controls, wellness, media, and information.
+
+  [0;34mhttps://github.com/edumucelli/docking[0m
+   
+  [0;32m-----------------------------------------------------------------
+   
+  Please press enter to install Docking.
+   
+  -----------------------------------------------------------------[0m
+      
+  Or close this terminal window to quit the install." ;
+   if : >/dev/tcp/8.8.8.8/53; then
+echo ""
+echo ""
+cd /tmp || exit &&
+rm -f /tmp/docking*
+wget --prefer-family=IPv4 https://raw.githubusercontent.com/sleekmason/packages/master/docking_2.38.0-wd1__amd64.deb --show-progress -q
+echo ""
+echo ""
+sudo apt update && sudo apt install -y /tmp/./docking_2.38.0-wd1__amd64.deb
+echo ""
+echo "[0;33m-------------------------------------------------------------------"
+echo ""
+echo "   All Finished!"
+echo ""
+echo "-------------------------------------------------------------------[0m"
+echo ""
+echo ""
+else
+echo ""
+ echo "   -------------------------------------------------------"
+ echo ""
+ echo "   No Internet connection. Please connect and try again."
+ echo ""
+ echo "   -------------------------------------------------------"
+echo ""
+fi
+read -n1 -p " Press any key to quit this dialog ... "

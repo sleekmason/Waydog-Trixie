@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=wd-yad-mako
-Exec=toggle-mako-background.sh
-Icon=preferences-desktop-theme
-NoDisplay=true

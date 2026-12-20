@@ -8,6 +8,7 @@ declare -A FRIENDLY_NAMES=(
   ["~/.config/conky/scripts/conky-chooser"]="Conky Chooser (if installed)"
   ["fuzzel --config ~/.config/fuzzel/labwc/fuzzel.ini"]="Fuzzel Menu"
   ["hotcorners-toggle"]="Hotcorners On/Off"
+  ["docking-toggle"]="Dock On/Off"
   ["waybar-toggle"]="Waybar On/Off"
   ["waybar-icon-toggle dialog"]="Waybar Options"
   ["labwc-reconfigure-toggle"]="Reload labwc"

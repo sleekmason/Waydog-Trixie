@@ -88,8 +88,8 @@ if : >/dev/tcp/8.8.8.8/53; then
   Please choose all desired applications and then click the Install button.
   This dialog will close and installation will continue in the terminal.
 "
-        --image="system-software-install"
-        --window-icon="system-software-install"
+        --image="system-installer"
+        --window-icon="system-installer"
         --align=left
         --width=600
         --height=600

@@ -4,5 +4,5 @@ Name=WM Installers
 Exec=/usr/local/bin/window-manager-installers
 StartupNotify=false
 Terminal=false
-Icon=system-software-install
+Icon=system-installer
 Categories=ld-misc-tools;
