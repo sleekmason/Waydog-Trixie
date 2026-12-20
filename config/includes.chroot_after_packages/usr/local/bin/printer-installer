@@ -48,5 +48,6 @@ echo ""
 echo "   [0;33mNo Internet connection. Please connect and try again.[0m"
 echo ""
 echo "   [0;31m-----------------------------------------------------[0m"
+labwc --reconfigure 2>/dev/null || true
 echo $'\n\nPress any key to quit ...'; read -srn1
 fi

@@ -268,5 +268,6 @@ else
  echo ""
  echo "   -------------------------------------------------------[0m"
  echo ""
+pkill -HUP -x labwc 2>/dev/null || true
 echo $'\n\nPress any key to quit ...'; read -srn1
  fi

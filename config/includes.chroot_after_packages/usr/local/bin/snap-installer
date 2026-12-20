@@ -82,4 +82,5 @@ echo ""
 echo "  --------------------------------------------------------------[0m"
 echo ""
 
+labwc --reconfigure 2>/dev/null || true
 read -n1 -p " Press any key to quit this dialog ... "

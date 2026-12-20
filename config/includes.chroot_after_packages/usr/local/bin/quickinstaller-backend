@@ -125,6 +125,7 @@ if : >/dev/tcp/8.8.8.8/53; then
         fi
     done
     
+    pkill -HUP -x labwc 2>/dev/null || true
     exit 0
 
 else
