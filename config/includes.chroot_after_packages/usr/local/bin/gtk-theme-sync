@@ -140,7 +140,7 @@ match_theme(){
     box="${theme}box"
     [[ "$theme" == "Adwaita-dark" ]] && box="Adwaita-Darkbox"
     if [[ -d "/usr/share/themes/$box" || -d "$HOME/.themes/$box" ]]; then
-        sed -i "/^ *<theme>/,/<\/name>/s|<name>.*</name>|<name>$box</name>|" "$rc"
+        xmlstarlet ed -L -u '/labwc_config/theme/name' -v "$box" "$rc"
         [[ -n "$LABWC_PID" ]] && labwc --reconfigure
     fi
 }
