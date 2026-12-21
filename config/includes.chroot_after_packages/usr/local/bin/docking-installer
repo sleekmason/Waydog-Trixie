@@ -23,10 +23,10 @@ echo ""
 echo ""
 cd /tmp || exit &&
 rm -f /tmp/docking*
-wget --prefer-family=IPv4 https://raw.githubusercontent.com/sleekmason/packages/master/docking_2.38.0-wd1__amd64.deb --show-progress -q
+wget --prefer-family=IPv4 https://raw.githubusercontent.com/sleekmason/packages/master/docking_2.38.0-wd1_amd64.deb --show-progress -q
 echo ""
 echo ""
-sudo apt update && sudo apt install -y /tmp/./docking_2.38.0-wd1__amd64.deb
+sudo apt update && sudo apt install -y ./docking_2.38.0-wd1_amd64.deb
 echo ""
 echo "[0;33m-------------------------------------------------------------------"
 echo ""
