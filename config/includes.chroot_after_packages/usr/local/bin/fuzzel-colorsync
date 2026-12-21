@@ -7,19 +7,29 @@ FUZZEL_CONFIGS=(
     "$HOME/.config/fuzzel/labwc/fuzzel.ini"
 )
 
-# Pre select backgrounds with some tolerance
 KNOWN_BACKGROUNDS=(
     "1A2830:27717A"   # Blue
     "131617:384249"   # Black
     "18191a:434A4D"   # DarkBrown
-    "212121:3D4040"   # Brown
+    "292929:3D4040"   # Brown
     "1C2129:303B4D"   # Purple
     "282D33:434D59"   # Gray
 )
 TOLERANCE=0
 
-# User select with color range offset
 FALLBACK_OFFSET=38
+
+DARK_TEXT="161717"
+LIGHT_TEXTS=(
+    "text:BABABA"
+    "input:DBDBDB"
+    "selection-text:D6D6D6"
+)
+
+is_light() {
+    local r=$((16#${1:0:2})) g=$((16#${1:2:2})) b=$((16#${1:4:2}))
+    (( (213*r*r + 715*g*g + 72*b*b) / 1000 >= 12000 ))
+}
 
 hex_to_dec() { printf '%d' "0x$1"; }
 
@@ -29,7 +39,6 @@ channel_diff() {
     echo $(( a > b ? a - b : b - a ))
 }
 
-# Tolerance match
 hex_within_tolerance() {
     local hex1=$1 hex2=$2
     local dr dg db
@@ -46,7 +55,6 @@ clamp() {
     echo "$v"
 }
 
-# Offset, and reverse on lightest match
 shift_hex() {
     local hex=$1 offset=$2
     local r g b max direction
@@ -110,6 +118,16 @@ for CFG in "${FUZZEL_CONFIGS[@]}"; do
     [[ -f "$CFG" ]] || continue
     sed -i -E "s/^background=[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})/background=${BG_COLOR}\1/" "$CFG"
     sed -i -E "s/^selection=[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})/selection=${SELECTION_COLOR}\1/" "$CFG"
+    for ENTRY in "${LIGHT_TEXTS[@]}"; do
+        KEY="${ENTRY%%:*}"
+        BEHIND="$BG_COLOR"
+        [[ "$KEY" == "selection-text" ]] && BEHIND="$SELECTION_COLOR"
+        if is_light "$BEHIND"; then
+            sed -i -E "s/^${KEY}=[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})/${KEY}=${DARK_TEXT}\1/" "$CFG"
+        else
+            sed -i -E "s/^${KEY}=${DARK_TEXT}([0-9A-Fa-f]{2})/${KEY}=${ENTRY##*:}\1/" "$CFG"
+        fi
+    done
     SYNCED=1
 done
 

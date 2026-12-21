@@ -4,6 +4,14 @@
 
 MAKO_CONFIG="$HOME/.config/mako/config"
 
+DARK_TEXT="161717"
+LIGHT_TEXT="DBDBDB"
+
+is_light() {
+    local r=$((16#${1:0:2})) g=$((16#${1:2:2})) b=$((16#${1:4:2}))
+    (( (213*r*r + 715*g*g + 72*b*b) / 1000 >= 12000 ))
+}
+
 get_color() {
     local raw hex=""
 
@@ -37,10 +45,14 @@ COLOR=$(get_color)
 [[ -z "$COLOR" ]] && exit 0
 [[ -f "$MAKO_CONFIG" ]] || exit 0
 
-# Main background change. [urgency=normal]
 sed -i "0,/^\[/{s/^background-color=#[0-9A-Fa-f]\{6\}/background-color=#${COLOR}/}" "$MAKO_CONFIG"
 
-# Urgency low change. Comment if unwanted. [urgency=low]
+if is_light "$COLOR"; then
+    sed -i "0,/^\[/{s/^text-color=#[0-9A-Fa-f]\{6\}/text-color=#${DARK_TEXT}/}" "$MAKO_CONFIG"
+else
+    sed -i "0,/^\[/{s/^text-color=#${DARK_TEXT}/text-color=#${LIGHT_TEXT}/}" "$MAKO_CONFIG"
+fi
+
 sed -i "/^\[urgency=low\]/,/^\[/{s/^background-color=#[0-9A-Fa-f]\{6\}/background-color=#${COLOR}/}" "$MAKO_CONFIG"
 
 command -v makoctl >/dev/null 2>&1 && makoctl reload

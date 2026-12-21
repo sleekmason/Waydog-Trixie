@@ -2,126 +2,147 @@
 # Basic terminal color toggle for some of the GTK theme matches.
 # Made by sleekason for Waydog - 30 July 2026
 
-ink(){
-    xfconf-query -c xfce4-terminal -p /color-background -s "#131316161717"
-    xfconf-query -c xfce4-terminal -p /color-foreground -s "#c9c9d6d6d6d6"
-    sed -i 's/^background =.*/background = #131617/g' "$HOME/.config/ghostty/config.ghostty"
-  if command -v "alacritty" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/alacritty/alacritty.toml" ]]; then
-          cp -fr "/etc/xdg/alacritty" "$HOME/.config"
-      fi
-      sed -i '0,/^background =.*/s//background = "#131617"/' "$HOME/.config/alacritty/alacritty.toml"
-  fi     
-  if command -v "foot" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/foot/foot.ini" ]]; then
-          cp -fr "/etc/xdg/foot" "$HOME/.config"
-      fi
-      sed -i 's/^background=.*/background=131617/g' "$HOME/.config/foot/foot.ini"
-  fi
-  notify-send -i utilities-system-monitor "Terminal color  ▸ Black"
-}
-    
-dragon(){
-    xfconf-query -c xfce4-terminal -p /color-background -s "#181819191a1a"
-    xfconf-query -c xfce4-terminal -p /color-foreground -s "#d9d9d9d9d7d7"
-    sed -i 's/^background =.*/background = #18191a/g' "$HOME/.config/ghostty/config.ghostty"
-  if command -v "alacritty" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/alacritty/alacritty.toml" ]]; then
-          cp -fr "/etc/xdg/alacritty" "$HOME/.config"
-      fi
-      sed -i '0,/^background =.*/s//background = "#18191a"/' "$HOME/.config/alacritty/alacritty.toml"
-  fi     
-  if command -v "foot" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/foot/foot.ini" ]]; then
-          cp -fr "/etc/xdg/foot" "$HOME/.config"
-      fi
-      sed -i 's/^background=.*/background=18191a/g' "$HOME/.config/foot/foot.ini"
-  fi
-  notify-send -i utilities-system-monitor "Terminal color  ▸ Dark Brown"
+export THEMES="
+Adobe             2b2a29 e3dfd1 Adobe           lilidog-adobe      Obsidian-Sand
+Adwaita           ffffff 161717 Adwaita-ld      classic            Obsidian
+Adwaita-dark      2d2d2d d9d9d7 Adwaita-ld-dark lilidog-drow       Obsidian
+Arcadia           212b36 bddeeb Arcadia         lilidog-arcadia    Obsidian
+Broadwater        f7fbff 161717 Broadwater      classic            Obsidian-Aqua
+Cove              a3c7cc 161717 Cove            lilidog-cove       Obsidian-Red
+Custom-arcadia    24303d bddeeb Arcadia         lilidog-arcadia    Obsidian-Aqua
+Custom-cove       a3c7cc 161717 Cove            lilidog-cove       Obsidian-Teal
+Custom-dragon     18191a d9d9d7 Dragon          lilidog-dragon     Obsidian-Silver
+Custom-drow       2d2d2d d9d9d7 Lilidog-Drow    lilidog-drow       Obsidian-Green
+Custom-fane       1d2b33 cad9e0 Fane            lilidog-fane       Obsidian-Aqua
+Custom-forge      21252b d3d8db Forge           lilidog-forge      Obsidian-Gray
+Custom-ghost      f4f6f6 161717 Ghost           lilidog-ghost      Obsidian-Sand
+Custom-ink        131617 c9d6d6 Ink             lilidog-ink        Obsidian-Green
+Custom-nightshade 1c2129 bcdae6 Nightshade      lilidog-nightshade Obsidian
+Custom-ozark      282d33 dbdbd9 Ozark           lilidog-ozark      Obsidian-Gray
+Denim             131e21 a6dde3 Denim           lilidog-denim      Obsidian-Aqua
+Dragon            18191a d9d9d7 Dragon          lilidog-dragon     Obsidian
+Fane              1d2b33 cad9e0 Fane            lilidog-fane       Obsidian-Teal
+Forge             21252b d3d8db Forge           lilidog-forge      Obsidian-Teal
+Ghost             f4f6f6 161717 Ghost           lilidog-ghost      Obsidian-SemiLight
+Ink               131617 c9d6d6 Ink             lilidog-ink        Obsidian-Gray
+Island-red        2e3238 ebebe6 Island          lilidog-ozark      Obsidian-Red
+Lilidog-Drow      2d2d2d d9d9d7 Lilidog-Drow    lilidog-drow       Obsidian
+Lilidog-Earth     2e2e2e e3e3e3 Lilidog-Earth   lilidog-drow       Obsidian
+Lilidog-Slate     1c2829 cbe0e0 Lilidog-Slate   lilidog-slate      Obsidian-Teal
+Mulberry          fef9fc 161717 Mulberry        classic            Obsidian-Aqua
+Nightshade        1c2129 bcdae6 Nightshade      lilidog-nightshade Obsidian-Aqua
+Ozark             252a30 e0e0da Ozark           lilidog-ozark      Obsidian
+Raz               252b3b bcdae6 Raz             lilidog-raz        Obsidian
+"
+
+LIGHT_TEXT="DBDBDB"
+DARK_TEXT="161717"
+LIGHT_CONTRAST="2"
+
+LIGHT_PALETTE="rgb(24,27,31);rgb(226,25,25);rgb(3,132,57);rgb(160,101,0);rgb(5,115,211);rgb(211,23,155);rgb(0,127,127);rgb(93,100,103);rgb(120,130,138);rgb(246,75,75);rgb(0,159,66);rgb(192,121,0);rgb(3,137,255);rgb(244,52,186);rgb(0,153,153);rgb(56,61,70)"
+DARK_PALETTE="rgb(4,4,4);rgb(214,69,69);rgb(25,209,118);rgb(232,196,88);rgb(53,154,204);rgb(199,80,179);rgb(0,173,173);rgb(212,212,212);rgb(148,151,153);rgb(255,99,99);rgb(27,224,126);rgb(255,224,102);rgb(84,164,204);rgb(245,122,225);rgb(96,219,210);rgb(224,224,224)"
+export LIGHT_TEXT DARK_TEXT LIGHT_CONTRAST LIGHT_PALETTE DARK_PALETTE
+
+is_light(){
+    local r=$((16#${1:0:2})) g=$((16#${1:2:2})) b=$((16#${1:4:2}))
+    (( (213*r*r + 715*g*g + 72*b*b) / 1000 >= 12000 ))
 }
 
-drow(){
-    xfconf-query -c xfce4-terminal -p /color-background -s "#292929292929"
-    xfconf-query -c xfce4-terminal -p /color-foreground -s "#d9d9d9d9d7d7"
-    sed -i 's/^background =.*/background = #292929/g' "$HOME/.config/ghostty/config.ghostty"
-  if command -v "alacritty" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/alacritty/alacritty.toml" ]]; then
-          cp -fr "/etc/xdg/alacritty" "$HOME/.config"
-      fi
-      sed -i '0,/^background =.*/s//background = "#292929"/' "$HOME/.config/alacritty/alacritty.toml"
-  fi
-  if command -v "foot" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/foot/foot.ini" ]]; then
-          cp -fr "/etc/xdg/foot" "$HOME/.config"
-      fi
-      sed -i 's/^background=.*/background=292929/g' "$HOME/.config/foot/foot.ini"
-  fi
-  notify-send -i utilities-system-monitor "Terminal color  ▸ Brown"
-}
-
-fane(){
-    xfconf-query -c xfce4-terminal -p /color-background -s "#1a1a28273030"
-    xfconf-query -c xfce4-terminal -p /color-foreground -s "#c5c5d4d4dbdb"
-    sed -i 's/^background =.*/background = #1A2830/g' "$HOME/.config/ghostty/config.ghostty"
-  if command -v "alacritty" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/alacritty/alacritty.toml" ]]; then
-          cp -fr "/etc/xdg/alacritty" "$HOME/.config"
-      fi
-      sed -i '0,/^background =.*/s//background = "#1A2830"/' "$HOME/.config/alacritty/alacritty.toml"
-  fi
-  
-  if command -v "foot" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/foot/foot.ini" ]]; then
-          cp -fr "/etc/xdg/foot" "$HOME/.config"
-      fi
-      sed -i 's/^background=.*/background=1A2830/g' "$HOME/.config/foot/foot.ini"
-  fi
-  notify-send -i utilities-system-monitor "Terminal color  ▸ Blue"
-}
-
-raz(){
-    xfconf-query -c xfce4-terminal -p /color-background -s "#1c1c21212929"
-    xfconf-query -c xfce4-terminal -p /color-foreground -s "#bcbcdadae6e6"
-    sed -i 's/^background =.*/background = #1C2129/g' "$HOME/.config/ghostty/config.ghostty"
-  if command -v "alacritty" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/alacritty/alacritty.toml" ]]; then
-          cp -fr "/etc/xdg/alacritty" "$HOME/.config"
-      fi
-      sed -i '0,/^background =.*/s//background = "#1C2129"/' "$HOME/.config/alacritty/alacritty.toml"
-  fi
-  
-  if command -v "foot" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/foot/foot.ini" ]]; then
-          cp -fr "/etc/xdg/foot" "$HOME/.config"
-      fi
-      sed -i 's/^background=.*/background=1C2129/g' "$HOME/.config/foot/foot.ini"
-  fi
-  notify-send -i utilities-system-monitor "Terminal color  ▸ Purple"
-}
-
-ozark(){
-    xfconf-query -c xfce4-terminal -p /color-background -s "#28282d2c3333"
-    xfconf-query -c xfce4-terminal -p /color-foreground -s "#dbdbdbdbd9d9"
-    sed -i 's/^background =.*/background = #282D33/g' "$HOME/.config/ghostty/config.ghostty"
-  if command -v "alacritty" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/alacritty/alacritty.toml" ]]; then
-          cp -fr "/etc/xdg/alacritty" "$HOME/.config"
-      fi
-      sed -i '0,/^background =.*/s//background = "#282D33"/' "$HOME/.config/alacritty/alacritty.toml"
-  fi
-  
-  if command -v "foot" >/dev/null 2>&1; then
-      if ! [[ -f "$HOME/.config/foot/foot.ini" ]]; then
-          cp -fr "/etc/xdg/foot" "$HOME/.config"
-      fi
-      sed -i 's/^background=.*/background=282D33/g' "$HOME/.config/foot/foot.ini"
-  fi
-  notify-send -i utilities-system-monitor "Terminal color ▸ Gray"
+auto_text(){
+    if is_light "$1"; then echo "$DARK_TEXT"; else echo "$LIGHT_TEXT"; fi
 }
 
 double_hex() {
     local hex=$1
     printf '%s%s%s%s%s%s' "${hex:0:2}" "${hex:0:2}" "${hex:2:2}" "${hex:2:2}" "${hex:4:2}" "${hex:4:2}"
+}
+
+ghostty_set(){
+    local conf="$HOME/.config/ghostty/config.ghostty" key=$1 value=$2
+    if grep -Eq "^[[:space:]]*${key}[[:space:]]*=" "$conf"; then
+        sed -Ei "s/^[[:space:]]*${key}[[:space:]]*=.*/${key} = ${value}/" "$conf"
+    elif grep -Eq "^#[[:space:]]*${key}[[:space:]]*=" "$conf"; then
+        sed -Ei "0,/^#[[:space:]]*${key}[[:space:]]*=.*/s//${key} = ${value}/" "$conf"
+    else
+        printf '\n%s = %s\n' "$key" "$value" >> "$conf"
+    fi
+}
+
+xfce_palette(){
+    if is_light "$1"; then
+        xfconf-query -c xfce4-terminal -p /color-palette -n -t string -s "$LIGHT_PALETTE"
+    elif [[ "$(xfconf-query -c xfce4-terminal -p /color-palette 2>/dev/null)" == "$LIGHT_PALETTE" ]]; then
+        xfconf-query -c xfce4-terminal -p /color-palette -s "$DARK_PALETTE"
+    fi
+}
+
+apply_colors(){
+    local bg=$1 fg=$2 name=$3
+    local ghostty="$HOME/.config/ghostty/config.ghostty"
+
+    xfconf-query -c xfce4-terminal -p /color-background -s "#$(double_hex "$bg")"
+    xfconf-query -c xfce4-terminal -p /color-foreground -s "#$(double_hex "$fg")"
+    xfce_palette "$bg"
+
+  if [[ -f "$ghostty" ]]; then
+      ghostty_set background "#$bg"
+      ghostty_set foreground "#$fg"
+      if is_light "$bg"; then
+          ghostty_set minimum-contrast "$LIGHT_CONTRAST"
+      else
+          sed -i "s/^minimum-contrast = ${LIGHT_CONTRAST}\$/minimum-contrast = 1/" "$ghostty"
+      fi
+      pkill -USR2 -u "$(id -u)" -x ghostty
+  fi
+  if command -v "alacritty" >/dev/null 2>&1; then
+      if ! [[ -f "$HOME/.config/alacritty/alacritty.toml" ]]; then
+          cp -fr "/etc/xdg/alacritty" "$HOME/.config"
+      fi
+      sed -i -e "0,/^background =.*/s//background = \"#${bg}\"/" \
+          -e "0,/^foreground =.*/s//foreground = \"#${fg}\"/" "$HOME/.config/alacritty/alacritty.toml"
+  fi
+  if command -v "foot" >/dev/null 2>&1; then
+      if ! [[ -f "$HOME/.config/foot/foot.ini" ]]; then
+          cp -fr "/etc/xdg/foot" "$HOME/.config"
+      fi
+      sed -i -e "s/^background=.*/background=${bg}/" \
+          -e "s/^foreground=.*/foreground=${fg}/" "$HOME/.config/foot/foot.ini"
+  fi
+  notify-send -i utilities-system-monitor "Terminal color  ▸ $name"
+}
+
+ink(){    apply_colors "131617" "c9d6d6" "Black"; }
+dragon(){ apply_colors "18191a" "d9d9d7" "Dark Brown"; }
+drow(){   apply_colors "292929" "d9d9d7" "Brown"; }
+fane(){   apply_colors "1A2830" "c5d4db" "Blue"; }
+raz(){    apply_colors "1C2129" "bcdae6" "Purple"; }
+ozark(){  apply_colors "282D33" "dbdbd9" "Gray"; }
+
+match_theme(){
+    local theme bg fg geany mousepad icons box rc="$HOME/.config/labwc/rc.xml"
+    theme=$(gsettings get org.gnome.desktop.interface gtk-theme | tr -d "'")
+    read -r _ bg fg geany mousepad icons < <(grep "^$theme " <<< "$THEMES")
+    if [[ -z "$bg" ]]; then
+        notify-send -i preferences-desktop-theme "$theme is not in the list. Pick a color instead."
+        return
+    fi
+
+    apply_colors "$bg" "$fg" "$theme"
+    mako-colorsync
+    fuzzel-colorsync
+    sed -i "s/^color_scheme=.*/color_scheme=${geany}.conf/" "$HOME/.config/geany/geany.conf"
+    gsettings set org.xfce.mousepad.preferences.view color-scheme "$mousepad"
+
+    if [[ "$(gsettings get org.gnome.desktop.interface icon-theme)" == "'Obsidian"* && -d "/usr/share/icons/$icons" ]]; then
+        gsettings set org.gnome.desktop.interface icon-theme "$icons"
+    fi
+
+    box="${theme}box"
+    [[ "$theme" == "Adwaita-dark" ]] && box="Adwaita-Darkbox"
+    if [[ -d "/usr/share/themes/$box" || -d "$HOME/.themes/$box" ]]; then
+        sed -i "/^ *<theme>/,/<\/name>/s|<name>.*</name>|<name>$box</name>|" "$rc"
+        [[ -n "$LABWC_PID" ]] && labwc --reconfigure
+    fi
 }
 
 custom(){
@@ -159,23 +180,7 @@ custom(){
                 hex="${hex:0:6}"
                 hex="${hex^^}"
 
-                xfconf-query -c xfce4-terminal -p /color-background -s "#$(double_hex "$hex")"
-                sed -i "s/^background =.*/background = #${hex}/g" "$HOME/.config/ghostty/config.ghostty"
-
-              if command -v "alacritty" >/dev/null 2>&1; then
-                  if ! [[ -f "$HOME/.config/alacritty/alacritty.toml" ]]; then
-                      cp -fr "/etc/xdg/alacritty" "$HOME/.config"
-                  fi
-                  sed -i "0,/^background =.*/s//background = \"#${hex}\"/" "$HOME/.config/alacritty/alacritty.toml"
-              fi
-
-              if command -v "foot" >/dev/null 2>&1; then
-                  if ! [[ -f "$HOME/.config/foot/foot.ini" ]]; then
-                      cp -fr "/etc/xdg/foot" "$HOME/.config"
-                  fi
-                  sed -i "s/^background=.*/background=${hex}/g" "$HOME/.config/foot/foot.ini"
-              fi
-              notify-send -i utilities-system-monitor "Terminal color  ▸ Custom Color"
+                apply_colors "$hex" "$(auto_text "$hex")" "Custom Color"
               return
                 ;;
             *)
@@ -191,12 +196,18 @@ export -f drow
 export -f fane
 export -f raz
 export -f ozark
+export -f is_light
+export -f auto_text
 export -f double_hex
+export -f ghostty_set
+export -f xfce_palette
+export -f apply_colors
+export -f match_theme
 export -f custom
 
 yad --title "Theme Sync" --escape-ok --borders=14 \
 --name=ld-gtk-theme-sync \
---width=242 --height=508 --buttons-layout=edge \
+--width=242 --height=538 --buttons-layout=edge \
 --text="Terminal BG Color" --text-align=center \
 --button=" Cancel!gtk-delete":1 \
 --button="gtk-ok:0" \
@@ -209,7 +220,7 @@ yad --title "Theme Sync" --escape-ok --borders=14 \
     --field="Gray!!Ozark":FBTN "bash -c ozark" \
     --field="Custom BG!!Choose your own":FBTN "bash -c custom" \
     --field="":LBL "" \
-    --field="":LBL "" \
-    --field="    Mako Sync!notification-symbolic!Sync Mako background":FBTN "bash -c mako-colorsync" \
-    --field="   Fuzzel Sync!open-menu-symbolic!Sync Fuzzel background":FBTN "bash -c fuzzel-colorsync" \
+    --field="  LD GTK Sync!gtk-refresh!Full sync for Lilidog GTK themes only":FBTN "bash -c match_theme" \
+    --field="     Mako Sync!notification-symbolic!Sync Mako background":FBTN "bash -c mako-colorsync" \
+    --field="    Fuzzel Sync!open-menu-symbolic!Sync Fuzzel background":FBTN "bash -c fuzzel-colorsync" \
     --field="  Waybar Sync!preferences-desktop-personal.png!Sync Waybar main color":FBTN "bash -c 'waybar-icon-toggle dialog'"
