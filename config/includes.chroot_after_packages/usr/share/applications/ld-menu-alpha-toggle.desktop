@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ld-menu-alpha-toggle
+Exec=menu-alpha-toggle
+StartupNotify=false
+Terminal=false
+Icon=computer
+Categories=ld-misc-tools;

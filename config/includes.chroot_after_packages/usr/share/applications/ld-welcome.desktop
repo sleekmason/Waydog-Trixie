@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome Entry
+Exec=x-terminal-emulator -T Customization -e "sudo xentry -i"
+StartupNotify=false
+Terminal=false
+Icon=/usr/share/icons/ld-icons/paw-color.png
+Categories=ld-misc-tools;

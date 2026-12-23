@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=wd-yad-welcome
-Exec=welcome-backend.sh
-Icon=/usr/share/icons/ld-icons/paw-color.png
-NoDisplay=true

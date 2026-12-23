@@ -1,6 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=wd-yad-kernel-installers
+Name=Kernel Installers
 Exec=kernel-installers
+StartupNotify=false
+Terminal=false
 Icon=applications-engineering
-NoDisplay=true
+Categories=ld-misc-tools;
