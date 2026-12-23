@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Welcome (entry)
-Exec=x-terminal-emulator -T Customization -e "sudo xentry -i"
+Exec=x-terminal-emulator -T "Waydog Initial Customization" -e "sudo xentry -i"
 StartupNotify=false
 Terminal=false
 Icon=/usr/share/icons/ld-icons/paw-color.png
