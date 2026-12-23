@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Welcome Entry
+Name=Welcome (entry)
 Exec=x-terminal-emulator -T Customization -e "sudo xentry -i"
 StartupNotify=false
 Terminal=false
