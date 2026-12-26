@@ -1,8 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=ld-menu-alpha-toggle
+Name=Menu Transparency
 Exec=menu-alpha-toggle
 StartupNotify=false
 Terminal=false
 Icon=computer
 Categories=ld-misc-tools;
+NoDisplay=true
