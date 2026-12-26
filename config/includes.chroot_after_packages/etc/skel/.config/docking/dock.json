@@ -23,7 +23,7 @@
   "active_display": false,
   "update_check_enabled": false,
   "update_check_interval_hours": 24,
-  "startup_tips_enabled": true,
+  "startup_tips_enabled": false,
   "left_click_action": "toggle",
   "middle_click_action": "new-window",
   "dock_item_click_effects_enabled": true,
