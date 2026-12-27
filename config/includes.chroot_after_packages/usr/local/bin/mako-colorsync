@@ -57,4 +57,4 @@ sed -i "/^\[urgency=low\]/,/^\[/{s/^background-color=#[0-9A-Fa-f]\{6\}/backgroun
 
 command -v makoctl >/dev/null 2>&1 && makoctl reload
 
-notify-send -i preferences-desktop-theme "Mako background ▸ Synced"
+[ -n "$SYNC_QUIET" ] || notify-send -i preferences-desktop-theme "Mako" "Synced to terminal color"

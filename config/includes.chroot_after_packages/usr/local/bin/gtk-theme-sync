@@ -31,7 +31,7 @@ Lilidog-Earth     2e2e2e e3e3e3 Lilidog-Earth   lilidog-drow       Obsidian
 Lilidog-Slate     1c2829 cbe0e0 Lilidog-Slate   lilidog-slate      Obsidian-Teal
 Mulberry          fef9fc 161717 Mulberry        classic            Obsidian-Aqua
 Nightshade        1c2129 bcdae6 Nightshade      lilidog-nightshade Obsidian-Aqua
-Ozark             252a30 e0e0da Ozark           lilidog-ozark      Obsidian
+Ozark             282d33 e0e0da Ozark           lilidog-ozark      Obsidian
 Raz               252b3b bcdae6 Raz             lilidog-raz        Obsidian
 "
 
@@ -108,7 +108,7 @@ apply_colors(){
       sed -i -e "s/^background=.*/background=${bg}/" \
           -e "s/^foreground=.*/foreground=${fg}/" "$HOME/.config/foot/foot.ini"
   fi
-  notify-send -i utilities-system-monitor "Terminal color  ▸ $name"
+  [[ -n "$SYNC_QUIET" ]] || notify-send -i utilities-system-monitor "Terminal color  ▸ $name"
 }
 
 ink(){    apply_colors "131617" "c9d6d6" "Black"; }
@@ -127,6 +127,7 @@ match_theme(){
         return
     fi
 
+    export SYNC_QUIET=1
     apply_colors "$bg" "$fg" "$theme"
     mako-colorsync
     fuzzel-colorsync
@@ -143,6 +144,7 @@ match_theme(){
         xmlstarlet ed -L -u '/labwc_config/theme/name' -v "$box" "$rc"
         [[ -n "$LABWC_PID" ]] && labwc --reconfigure
     fi
+    notify-send -i gtk-refresh "Synced!"
 }
 
 custom(){
@@ -221,6 +223,6 @@ yad --title "Theme Sync" --escape-ok --borders=14 \
     --field="Custom BG!!Choose your own":FBTN "bash -c custom" \
     --field="":LBL "" \
     --field="  WD GTK Sync!gtk-refresh!Quick sync for Waydog themes":FBTN "bash -c match_theme" \
-    --field="      Mako Sync!notification-symbolic!Sync Mako background":FBTN "bash -c mako-colorsync" \
-    --field="     Fuzzel Sync!open-menu-symbolic!Sync Fuzzel background":FBTN "bash -c fuzzel-colorsync" \
-    --field="   Waybar Sync!preferences-desktop-personal.png!Sync Waybar main color":FBTN "bash -c 'waybar-icon-toggle dialog'"
+    --field="      Mako Sync!notification-symbolic!Sync Mako background to terminal color":FBTN "bash -c mako-colorsync" \
+    --field="     Fuzzel Sync!open-menu-symbolic!Sync Fuzzel background to terminal color":FBTN "bash -c fuzzel-colorsync" \
+    --field="   Waybar Sync!preferences-desktop-personal.png!Change Waybar main color":FBTN "bash -c 'waybar-icon-toggle dialog'"

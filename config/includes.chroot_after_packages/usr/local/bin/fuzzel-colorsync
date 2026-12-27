@@ -109,8 +109,19 @@ for ENTRY in "${KNOWN_BACKGROUNDS[@]}"; do
     fi
 done
 [[ -z "$SELECTION_COLOR" ]] && SELECTION_COLOR=$(shift_hex "$BG_COLOR" "$FALLBACK_OFFSET")
-if [[ "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null)" == "'Dragon'" && "$BG_COLOR" == "18191A" ]]; then
-    SELECTION_COLOR="234F78"
+THEME=$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null | tr -d "'")
+read -r _ THEME_BG _ < <(grep "^$THEME " /usr/local/bin/gtk-theme-sync 2>/dev/null)
+if [[ -n "$THEME_BG" && "$BG_COLOR" == "${THEME_BG^^}" ]]; then
+    case $THEME in
+        Adwaita)      THEME_SEL="3584E4" ;;
+        Adwaita-dark) THEME_SEL="15539E" ;;
+        *)
+            CSS="$HOME/.themes/$THEME/gtk-3.0/gtk-contained.css"
+            [[ -f "$CSS" ]] || CSS="/usr/share/themes/$THEME/gtk-3.0/gtk-contained.css"
+            THEME_SEL=$(sed -n 's/^@define-color theme_selected_bg_color #\([0-9A-Fa-f]\{6\}\).*/\1/p' "$CSS" 2>/dev/null | head -n1)
+            ;;
+    esac
+    [[ -n "$THEME_SEL" ]] && SELECTION_COLOR="${THEME_SEL^^}"
 fi
 
 SYNCED=0
@@ -131,4 +142,4 @@ for CFG in "${FUZZEL_CONFIGS[@]}"; do
     SYNCED=1
 done
 
-[[ "$SYNCED" -eq 1 ]] && notify-send -i preferences-desktop-theme "Fuzzel background ▸ Synced"
+[[ -z "$SYNC_QUIET" && "$SYNCED" -eq 1 ]] && notify-send -i preferences-desktop-theme "Fuzzel" "Synced to terminal color"
