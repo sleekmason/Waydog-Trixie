@@ -63,14 +63,6 @@
       "kind": "app",
       "target": "xfce4-terminal.desktop"
     },
-    {
-      "kind": "app",
-      "target": "geany.desktop"
-    },
-    {
-      "kind": "applet",
-      "target": "applet://systemmonitor"
-    }
   ],
   "launcher_shortcuts": {},
   "applet_prefs": {
