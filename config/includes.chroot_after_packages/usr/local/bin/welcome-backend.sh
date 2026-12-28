@@ -49,7 +49,7 @@ if command -v yad >/dev/null; then
     yad --title "Welcome to Waydog!" \
       --name=ld-welcome \
       --window-icon=/usr/share/icons/ld-icons/paw-color.png \
-      --width=428 --height=352 --center \
+      --width=428 --height=388 --center \
       --escape-ok --undecorated --skip-taskbar \
       --button="gtk-ok:0" \
       --show-uri --uri-color='#5fafd7' \

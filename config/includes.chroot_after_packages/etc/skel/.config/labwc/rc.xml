@@ -90,6 +90,7 @@
     <windowRule identifier="com.mitchellh.ghostty" serverDecoration="no"/>
     <windowRule identifier="com.gabm.satty" serverDecoration="yes"/>
     <windowRule identifier="ld-logout" title="Logout Menu" serverDecoration="no"/>
+    <windowRule identifier="ld-welcome" title="Welcome to Waydog!" serverDecoration="no"/>
     <windowRule identifier="ld-icon-menu" title="Icon Menu" skipTaskbar="yes" serverDecoration="no"><action name="MoveTo" x="52" y="68"/></windowRule>
   </windowRules>
   <windowSwitcher preview="yes" outlines="yes" unshade="yes">

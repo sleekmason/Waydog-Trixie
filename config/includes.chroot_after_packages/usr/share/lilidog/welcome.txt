@@ -1,13 +1,13 @@
-
-    Thank you for installing Waydog. For any bugs
-    or other issues, please post in the forum:
-    
-    https://sourceforge.net/p/lilidog/discussion/
+ 
+                  Welcome to Waydog!
+                  
+    Thank you for installing Waydog. See the menu
+    and installers for available options.
     
     Use 'Ctrl+Alt+k' to see the current keybinds.
     
-    Look in the Utilities menu and the installers
-    for the programs most used in the build.
+    To report any issues:
+    https://sourceforge.net/p/lilidog/discussion/
 
     If you would like to customize your system by
     answering some questions now, press the Begin

@@ -1,12 +1,14 @@
               
-    Welcome to Waydog Trixie, a version that uses
-    Wayland instead of X11. To report any issues:
+                  Welcome to Waydog!
     
-    https://sourceforge.net/p/lilidog/discussion/
-
-    Use 'Ctrl+Alt+k' to see the current keybinds.
+    This version uses Wayland instead of X11. Try 
+    Ctrl+Alt+k for a list of available keybinds.
+    
     Live environment passwords: Username = 'user'
     Root password = 'live'
+    
+    To report any issues:
+    https://sourceforge.net/p/lilidog/discussion/
     
     To install Waydog, reboot the ISO and choose:
     'Start installer'
