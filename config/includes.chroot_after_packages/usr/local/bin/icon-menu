@@ -1,0 +1,29 @@
+ #!/bin/bash
+
+appdir=$(mktemp -d) || exit 1
+trap 'rm -rf "$appdir"' EXIT
+for d in /usr/share/applications /usr/local/share/applications "$HOME/.local/share/applications"; do
+    [ -d "$d" ] && find "$d" -maxdepth 1 -name '*.desktop' -exec cp -f -t "$appdir" {} + 2>/dev/null
+done
+
+grep -lZE '^(NoDisplay|Hidden)[[:space:]]*=[[:space:]]*true' "$appdir"/*.desktop | xargs -0r rm -f --
+
+# Shorten names to 16 characters
+sed -i -E 's/^(Name(\[[^]]*\])?=.{17}).{2,}$/\1…/' "$appdir"/*.desktop
+
+# Scale icons to 48px
+grep -m1 '^Icon=/' "$appdir"/*.desktop | while IFS= read -r line; do
+    file=${line%%:Icon=*}
+    icon=${line#*:Icon=}
+    png="${file%.desktop}.png"
+    gdk-pixbuf-thumbnailer -s 48 "$icon" "$png" 2>/dev/null &&
+        sed -i "s|^Icon=/.*|Icon=$png|" "$file"
+done
+
+    yad --icons --read-dir="$appdir" --geometry=188x640+48+42 \
+    --name=ld-icon-menu \
+    --icon-size=48 --item-width=104 --close-on-unfocus \
+    --sort-by-name --single-click --on-top \
+    --title="Icon Menu" --no-buttons \
+    --term='x-terminal-emulator -e %s' \
+    --window-icon=mouse

@@ -90,6 +90,7 @@
     <windowRule identifier="com.mitchellh.ghostty" serverDecoration="no"/>
     <windowRule identifier="com.gabm.satty" serverDecoration="yes"/>
     <windowRule identifier="ld-logout" title="Logout Menu" serverDecoration="no"/>
+    <windowRule identifier="ld-icon-menu" title="Icon Menu" skipTaskbar="yes" serverDecoration="no"><action name="MoveTo" x="52" y="68"/></windowRule>
   </windowRules>
   <windowSwitcher preview="yes" outlines="yes" unshade="yes">
     <osd show="yes" style="classic" output="all" thumbnailLabelFormat="%T"/>
@@ -359,6 +360,11 @@
     <keybind key="C-A-l">
       <action name="Execute">
         <command>fuzzel --config ~/.config/fuzzel/labwc/fuzzel.ini</command>
+      </action>
+    </keybind>
+    <keybind key="W-i">
+      <action name="Execute">
+        <command>icon-menu</command>
       </action>
     </keybind>
     <!-- Docking -->

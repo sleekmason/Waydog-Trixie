@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Icon Menu
+Exec=icon-menu
+StartupNotify=false
+Terminal=false
+Icon=mouse
+Categories=GNOME;GTK;Settings;System;Utility;
+NoDisplay=true

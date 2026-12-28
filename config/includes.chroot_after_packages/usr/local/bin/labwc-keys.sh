@@ -16,6 +16,7 @@ declare -A FRIENDLY_NAMES=(
   ["grimshot save screen --notify"]="Screenshot All"
   ["grimshot save area --notify"]="Screenshot Area"
   ["grimshot save area --wait 10 --notify"]="Screenshot Area Wait 10s"
+  ["icon-menu"]="Icon Menu (mouse scroll)"
   ["toggleShowDesktop"]="Show Desktop"
   ["toggle-random"]="Random Wallpaper - Daemon"
   ["random-wallpaper once"]="Random Wallpaper - Once"
