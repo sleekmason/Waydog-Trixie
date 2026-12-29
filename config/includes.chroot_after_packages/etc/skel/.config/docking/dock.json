@@ -62,7 +62,7 @@
     {
       "kind": "app",
       "target": "xfce4-terminal.desktop"
-    },
+    }
   ],
   "launcher_shortcuts": {},
   "applet_prefs": {
