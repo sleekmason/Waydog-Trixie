@@ -20,9 +20,9 @@ grep -m1 '^Icon=/' "$appdir"/*.desktop | while IFS= read -r line; do
         sed -i "s|^Icon=/.*|Icon=$png|" "$file"
 done
 
-    yad --icons --read-dir="$appdir" --geometry=188x640+48+42 \
+    yad --icons --read-dir="$appdir" --geometry=189x640+48+42 \
     --name=ld-icon-menu --undecorated \
-    --icon-size=48 --item-width=104 --close-on-unfocus \
+    --icon-size=48 --item-width=105 --close-on-unfocus \
     --sort-by-name --single-click --on-top \
     --title="Icon Menu" --no-buttons \
     --term='x-terminal-emulator -e %s' \
