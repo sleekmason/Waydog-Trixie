@@ -1,7 +1,7 @@
               
                   Welcome to Waydog!
     
-    This version uses Wayland instead of X11. Try 
+    This is the Wayland build release. Please use
     Ctrl+Alt+k for a list of available keybinds.
     
     Live environment passwords: Username = 'user'
