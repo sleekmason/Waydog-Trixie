@@ -19,7 +19,7 @@ waybar >/dev/null 2>&1 &
 nm-applet >/dev/null 2>&1 &
 mako &
 
-### Docking dock line for toggle use - Fully comment with ##
+### Docking dock line for toggle use - Fully comment with double ##
 # docking &
 
 ### Start the Thunar Daemon. Uncomment all three lines below to enable.
